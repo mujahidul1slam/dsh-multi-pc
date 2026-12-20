@@ -68,4 +68,11 @@ describe('paths & root containment', () => {
       '--E-Work-Web~0020Development-DSH--',
     );
   });
+
+  it('escapes non-ASCII path characters the same way DSH does', () => {
+    assert.equal(
+      encodeSessionSlug('C:\\Users\\admin\\DSH-Projects\\鸡兔同框'),
+      '--C-Users-admin-DSH-Projects-~9E21~5154~540C~6846--',
+    );
+  });
 });
